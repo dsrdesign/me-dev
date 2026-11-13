@@ -259,6 +259,122 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "bref-inbox",
+    icon: "/projets/bref-inbox.png",
+    name: "Bref Inbox",
+    category: { fr: "API · Messagerie WhatsApp", en: "API · WhatsApp Messaging" },
+    status: { fr: "En cours", en: "In progress" },
+    period: "2026 – Present",
+    tagline: {
+      fr: "One API. Every conversation. L'API WhatsApp Business officielle pour les éditeurs de logiciels : connecter les numéros de leurs clients, envoyer, recevoir et suivre chaque message par webhooks signés.",
+      en: "One API. Every conversation. The official WhatsApp Business API for software vendors: connect their customers' numbers, send, receive and track every message through signed webhooks.",
+    },
+    description: {
+      fr: "Bref Inbox est une infrastructure de messagerie pour les développeurs et les éditeurs de logiciels qui veulent offrir WhatsApp à leurs propres clients sans gérer la complexité de la plateforme Meta. Chaque client de l'éditeur connecte son compte WhatsApp Business par l'inscription intégrée de Meta ; l'éditeur envoie ensuite des messages (texte, médias, localisation, templates) avec une simple clé d'API, reçoit les réponses et suit chaque statut (envoyé, délivré, lu, échoué) par webhooks signés. Une console web permet de gérer les connexions, les templates avec un constructeur et un aperçu en direct, les clés, les webhooks, les journaux et la facturation, et chaque application dispose d'un environnement sandbox, gratuit et illimité, avec un simulateur pour tester sans numéro WhatsApp. Les plans se facturent par numéro, avec un essai gratuit de 7 jours sans carte bancaire.\n\nCôté architecture, l'API NestJS sur PostgreSQL et Redis suit une Architecture Hexagonale vérifiée automatiquement par un test d'architecture : un module par domaine (identité, applications et clés, connexions, messagerie, templates, webhooks, facturation, journaux). L'isolation des clients est garantie jusque dans la base de données par la sécurité au niveau des lignes de PostgreSQL. L'envoi est asynchrone et idempotent, sur des files BullMQ avec reprises automatiques, limitation de débit et règle des 24 heures appliquée pour l'appelant. Les jetons Meta sont chiffrés par enveloppe, et les webhooks sortants sont signés en HMAC, rejouables et historisés. Le site et la console (Next.js, React, Tailwind) sont disponibles en français et en anglais, installables comme application (PWA), et le tout est déployé avec Docker derrière nginx.",
+      en: "Bref Inbox is a messaging infrastructure for developers and software vendors who want to offer WhatsApp to their own customers without handling the complexity of Meta's platform. Each of the vendor's customers connects their WhatsApp Business account through Meta's Embedded Signup; the vendor then sends messages (text, media, location, templates) with a simple API key, receives replies and tracks every status (sent, delivered, read, failed) through signed webhooks. A web console manages connections, templates with a builder and live preview, keys, webhooks, logs and billing, and each app has a free, unlimited sandbox environment with a simulator to test without a WhatsApp number. Plans are billed per number, with a 7-day free trial and no credit card.\n\nOn the architecture side, the NestJS API on PostgreSQL and Redis follows a Hexagonal Architecture automatically verified by an architecture test: one module per domain (identity, apps and keys, connections, messaging, templates, webhooks, billing, logs). Customer isolation is enforced down to the database through PostgreSQL row-level security. Sending is asynchronous and idempotent, on BullMQ queues with automatic retries, rate limiting and the 24-hour rule applied on the caller's behalf. Meta tokens are envelope-encrypted, and outgoing webhooks are HMAC-signed, replayable and logged. The site and console (Next.js, React, Tailwind) are available in French and English, installable as an app (PWA), and everything is deployed with Docker behind nginx.",
+    },
+    role: { fr: "Créateur & Développeur — projet personnel", en: "Creator & Developer — personal project" },
+    tags: ["Side Project", "API", "WhatsApp", "Developer Tools"],
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Next.js", "React", "Tailwind CSS", "Docker", "nginx"],
+    challenges: [
+      {
+        fr: "Isoler les données de chaque client jusque dans la base : sécurité au niveau des lignes de PostgreSQL et contexte de tenant porté par chaque requête, vérifiés par des tests d'isolation.",
+        en: "Isolating each customer's data down to the database: PostgreSQL row-level security and a tenant context carried by every request, verified by isolation tests.",
+      },
+      {
+        fr: "Un envoi fiable malgré un partenaire imprévisible : traitement asynchrone, clés d'idempotence, reprises automatiques, limite de débit et statuts qui ne reculent jamais, même avec des événements en double ou dans le désordre.",
+        en: "Reliable sending despite an unpredictable partner: asynchronous processing, idempotency keys, automatic retries, rate limiting and statuses that never go backwards, even with duplicate or out-of-order events.",
+      },
+      {
+        fr: "Des webhooks sortants dignes de confiance : signature HMAC, tentatives espacées, historique de chaque livraison et rejeu en un appel.",
+        en: "Trustworthy outgoing webhooks: HMAC signature, spaced retries, a history of every delivery and one-call replay.",
+      },
+      {
+        fr: "Une facturation par numéro avec quotas, frais de dépassement et essai gratuit, appliquée de façon uniforme par l'API et jamais par l'affichage.",
+        en: "Per-number billing with quotas, overage fees and a free trial, enforced uniformly by the API and never by the display.",
+      },
+    ],
+    insight: {
+      fr: "Pour un éditeur, WhatsApp ne doit pas devenir un deuxième métier : tout est conçu pour qu'une première intégration fonctionne sans assistance, dans le sandbox, en quelques minutes.",
+      en: "For a software vendor, WhatsApp shouldn't become a second business: everything is built so a first integration works unassisted, in the sandbox, within minutes.",
+    },
+    platform: { fr: "API REST, console web et PWA", en: "REST API, web console and PWA" },
+    features: [
+      { fr: "Connexion des comptes WhatsApp des clients par l'inscription intégrée de Meta", en: "Connecting customers' WhatsApp accounts through Meta's Embedded Signup" },
+      { fr: "Envoi et réception de textes, médias, localisation et templates", en: "Sending and receiving text, media, location and templates" },
+      { fr: "Constructeur de templates avec aperçu en direct", en: "Template builder with live preview" },
+      { fr: "Webhooks signés, rejouables, avec historique des livraisons", en: "Signed, replayable webhooks with delivery history" },
+      { fr: "Sandbox gratuit et illimité avec simulateur", en: "Free, unlimited sandbox with a simulator" },
+      { fr: "Documentation et console en français et en anglais", en: "Documentation and console in French and English" },
+    ],
+    links: [{ label: { fr: "Site", en: "Website" }, href: "https://inbox.brefpoint.app" }],
+  },
+  {
+    slug: "mimo",
+    icon: "/projets/mimo.png",
+    name: "Miimo",
+    category: { fr: "Cadeau · Expérience interactive", en: "Gifting · Interactive Experience" },
+    status: { fr: "En ligne", en: "Live" },
+    period: "2026",
+    tagline: {
+      fr: "Un cadeau qui se découvre : messages, photos et récompenses débloquées étape par étape, sans compte ni application pour celui qui reçoit.",
+      en: "A gift that unfolds: messages, photos and rewards unlocked step by step, with no account or app for the person receiving it.",
+    },
+    description: {
+      fr: "Miimo permet d'offrir un cadeau sous forme d'expérience à découvrir. Le créateur écrit un message d'ouverture, compose jusqu'à vingt étapes (textes, photos, révélations, indices, questions, comptes à rebours, lieux), puis répartit une somme d'argent en récompenses, soit étape par étape, soit toutes d'un coup à la fin. Il peut rester anonyme (« Un admirateur secret »), inviter des proches à écrire eux-mêmes des étapes (Miimo collectif), et envoyer le cadeau tout de suite ou à une date programmée, par exemple pour un anniversaire à l'aube. Le destinataire n'installe rien et ne crée aucun compte : il reçoit un lien sur WhatsApp (ou par SMS en repli, avec un code court), confirme son numéro avec un code, puis avance dans l'ordre, chaque étape ouvrant la suivante et débloquant sa récompense. Le site s'affiche en français ou en anglais selon le navigateur du destinataire. Les frais de l'opérateur sont à la charge du créateur, qui voit le total à valider au moment de payer : le destinataire reçoit exactement le montant prévu.\n\nDes prestataires partenaires proposent aussi des packs, un cadeau physique ou un service, que le créateur ajoute à son parcours. Le prestataire accepte la demande et garantit son prix, le client paie le tout en une fois sur Miimo, et l'argent du prestataire est mis de côté jusqu'à la remise, confirmée par un code que le destinataire lui donne. Le prestataire retire ensuite son argent sur demande, et les annulations sont remboursées selon qui les demande. Le produit vise le Cameroun d'abord.\n\nL'API NestJS suit une architecture hexagonale : un contexte par domaine (cadeau, parcours, récompenses, paiement, grand livre, messagerie, médias, accès destinataire, prestataires et packs, administration), un domaine qui ignore le framework, et des ports explicites pour chaque service externe. Le flux commence par le paiement du créateur en Mobile Money. Le partenaire de paiement conserve les fonds, Miimo ne tenant aucun portefeuille. À la confirmation, l'API relit le statut chez le partenaire plutôt que de croire le callback, écrit une entrée de financement dans un grand livre immuable et idempotent, et fait passer le cadeau en attente d'envoi. Une tâche planifiée chaque minute envoie les liens dus et retente les échecs. Côté destinataire, une session limitée à un seul cadeau suit la vérification du code, une limite de codes protège le crédit SMS, et le serveur ne livre jamais les étapes à venir. Terminer une étape écrit d'abord le déblocage dans le grand livre, puis fait avancer la progression, sans jamais perdre ni doubler une récompense. L'argent des prestataires vit dans un registre séparé de celui des destinataires. L'espace du créateur et la page du destinataire sont en Next.js, tout comme le tableau de bord d'administration, qui trace chaque action sensible dans un journal d'audit.",
+      en: "Miimo lets you give a gift as an experience to uncover. The creator writes an opening message, composes up to twenty steps (text, photos, reveals, hints, questions, countdowns, places), then splits a sum of money into rewards, either step by step or all at once at the end. They can stay anonymous (\"A secret admirer\"), invite loved ones to write steps themselves (collective Miimo), and send the gift right away or on a scheduled date, such as a birthday at dawn. The recipient installs nothing and creates no account: they receive a link on WhatsApp (or by SMS as a fallback, with a short code), confirm their number with a code, then move forward in order, each step opening the next and unlocking its reward. The site appears in French or English depending on the recipient's browser. Operator fees are borne by the creator, who sees the total to approve when paying: the recipient receives exactly the intended amount.\n\nPartner providers also offer packs, a physical gift or a service, which the creator adds to their journey. The provider accepts the request and guarantees their price, the customer pays everything at once on Miimo, and the provider's money is set aside until handover, confirmed by a code the recipient gives them. The provider then withdraws their money on request, and cancellations are refunded depending on who asks. The product targets Cameroon first.\n\nThe NestJS API follows a hexagonal architecture: one context per domain (gift, journey, rewards, payment, ledger, messaging, media, recipient access, providers and packs, administration), a domain that knows nothing of the framework, and explicit ports for every external service. The flow starts with the creator's Mobile Money payment. The payment partner holds the funds, with Miimo keeping no wallet. On confirmation, the API re-reads the status from the partner instead of trusting the callback, writes a funding entry into an immutable, idempotent ledger, and moves the gift to awaiting dispatch. A job scheduled every minute sends due links and retries failures. On the recipient side, a session limited to a single gift follows code verification, a cap on codes protects the SMS credit, and the server never ships upcoming steps. Completing a step first writes the unlock into the ledger, then advances progress, so a reward is never lost or doubled. Providers' money lives in a ledger separate from recipients'. The creator's space and the recipient's page are built with Next.js, as is the admin dashboard, which records every sensitive action in an audit log.",
+    },
+    role: { fr: "Créateur & Développeur — projet personnel", en: "Creator & Developer — personal project" },
+    tags: ["Side Project", "Gifting", "Mobile Money"],
+    stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Docker"],
+    // stats: [
+    //   { value: "20", label: { fr: "Étapes max par cadeau", en: "Max steps per gift" } },
+    //   { value: "2", label: { fr: "Modes de récompense", en: "Reward modes" } },
+    //   { value: "0", label: { fr: "Compte requis pour le destinataire", en: "Accounts required for the recipient" } },
+    //   { value: "12 h", label: { fr: "Durée de session du destinataire", en: "Recipient session length" } },
+    // ],
+    challenges: [
+      {
+        fr: "Ne jamais perdre ni doubler une récompense : déblocage écrit dans un grand livre idempotent avant l'avancement, et étape terminée une seule fois même en cas de requêtes simultanées.",
+        en: "Never losing or doubling a reward: the unlock is written to an idempotent ledger before progress advances, and a step is completed only once even with simultaneous requests.",
+      },
+      {
+        fr: "Un accès sans compte mais sécurisé : lien, numéro associé et code de vérification, session limitée à un seul cadeau, limites de codes pour protéger le crédit SMS.",
+        en: "Account-free yet secure access: link, associated number and verification code, a session limited to a single gift, and code limits to protect SMS credit.",
+      },
+      {
+        fr: "Garder la surprise côté serveur : les étapes à venir et les montants futurs ne quittent jamais l'API tant qu'ils ne sont pas débloqués.",
+        en: "Keeping the surprise server-side: upcoming steps and future amounts never leave the API until they are unlocked.",
+      },
+      {
+        fr: "Un paiement confirmé sans croire le callback : relecture du statut chez le partenaire, rejouable sans doublon, et envoi programmé repris automatiquement en cas d'échec.",
+        en: "A payment confirmed without trusting the callback: status re-read from the partner, replayable without duplicates, and scheduled dispatch automatically retried on failure.",
+      },
+      {
+        fr: "Faire payer les frais au créateur sans que le destinataire reçoive moins : montant calculé en entiers avec arrondi vers le haut, taux réglables depuis l'administration et recopiés sur chaque paiement.",
+        en: "Having the creator pay the fees without the recipient receiving less: amounts computed in integers rounded up, with rates adjustable from the admin and copied onto each payment.",
+      },
+      {
+        fr: "Tenir l'argent des prestataires à part : registre séparé de celui des destinataires, somme mise de côté au paiement et libérée à la remise confirmée par un code chiffré (cinq essais, puis blocage), annulations remboursées sans jamais toucher à l'argent du destinataire.",
+        en: "Keeping providers' money apart: a ledger separate from recipients', the sum set aside at payment and released at a handover confirmed by an encrypted code (five attempts, then a lock), with cancellations refunded without ever touching the recipient's money.",
+      },
+    ],
+    insight: {
+      fr: "Un cadeau d'argent qui ressemble à un virement n'est plus une surprise : la contrainte qui définit Miimo est de garder l'émotion devant et l'argent en récompense, avec un serveur qui ne révèle jamais l'étape suivante à l'avance.",
+      en: "A cash gift that feels like a transfer is no longer a surprise: the constraint defining Miimo is keeping the emotion up front and the money as a reward, with a server that never reveals the next step in advance.",
+    },
+    platform: { fr: "Mobile (créateur) et web (destinataire)", en: "Mobile (creator) and web (recipient)" },
+    features: [
+      { fr: "Parcours de jusqu'à vingt étapes : texte, photo, vidéo, révélation", en: "Journey of up to twenty steps: text, photo, video, reveal" },
+      { fr: "Récompenses réparties étape par étape ou débloquées à la fin", en: "Rewards split step by step or unlocked at the end" },
+      { fr: "Envoi immédiat ou programmé à une date choisie", en: "Immediate or scheduled sending on a chosen date" },
+      { fr: "Destinataire sans compte : lien, numéro et code SMS", en: "Account-free recipient: link, number and SMS code" },
+      { fr: "Les étapes à venir restent cachées jusqu'à leur déblocage", en: "Upcoming steps stay hidden until unlocked" },
+      { fr: "Notifications au créateur à l'ouverture et à la fin du cadeau", en: "Creator notified when the gift is opened and completed" },
+    ],
+    links: [{ label: { fr: "Site", en: "Website" }, href: "https://miimo.gift" }],
+  },
+  {
     slug: "koli",
     icon: "/projets/koli.png",
     name: "Koli",
@@ -373,71 +489,6 @@ export const projects: Project[] = [
       { fr: "Aucun point, badge ni série", en: "No points, badges or streaks" },
     ],
     links: [{ label: { fr: "Site", en: "Website" }, href: "https://getdoro.vercel.app/" }],
-  },
-  {
-    slug: "mimo",
-    icon: "/projets/mimo.png",
-    name: "Miimo",
-    category: { fr: "Cadeau · Expérience interactive", en: "Gifting · Interactive Experience" },
-    status: { fr: "En ligne", en: "Live" },
-    period: "2026",
-    tagline: {
-      fr: "Un cadeau qui se découvre : messages, photos et récompenses débloquées étape par étape, sans compte ni application pour celui qui reçoit.",
-      en: "A gift that unfolds: messages, photos and rewards unlocked step by step, with no account or app for the person receiving it.",
-    },
-    description: {
-      fr: "Miimo permet d'offrir un cadeau sous forme d'expérience à découvrir. Le créateur écrit un message d'ouverture, compose jusqu'à vingt étapes (textes, photos, révélations, indices, questions, comptes à rebours, lieux), puis répartit une somme d'argent en récompenses, soit étape par étape, soit toutes d'un coup à la fin. Il peut rester anonyme (« Un admirateur secret »), inviter des proches à écrire eux-mêmes des étapes (Miimo collectif), et envoyer le cadeau tout de suite ou à une date programmée, par exemple pour un anniversaire à l'aube. Le destinataire n'installe rien et ne crée aucun compte : il reçoit un lien sur WhatsApp (ou par SMS en repli, avec un code court), confirme son numéro avec un code, puis avance dans l'ordre, chaque étape ouvrant la suivante et débloquant sa récompense. Le site s'affiche en français ou en anglais selon le navigateur du destinataire. Les frais de l'opérateur sont à la charge du créateur, qui voit le total à valider au moment de payer : le destinataire reçoit exactement le montant prévu.\n\nDes prestataires partenaires proposent aussi des packs, un cadeau physique ou un service, que le créateur ajoute à son parcours. Le prestataire accepte la demande et garantit son prix, le client paie le tout en une fois sur Miimo, et l'argent du prestataire est mis de côté jusqu'à la remise, confirmée par un code que le destinataire lui donne. Le prestataire retire ensuite son argent sur demande, et les annulations sont remboursées selon qui les demande. Le produit vise le Cameroun d'abord.\n\nL'API NestJS suit une architecture hexagonale : un contexte par domaine (cadeau, parcours, récompenses, paiement, grand livre, messagerie, médias, accès destinataire, prestataires et packs, administration), un domaine qui ignore le framework, et des ports explicites pour chaque service externe. Le flux commence par le paiement du créateur en Mobile Money. Le partenaire de paiement conserve les fonds, Miimo ne tenant aucun portefeuille. À la confirmation, l'API relit le statut chez le partenaire plutôt que de croire le callback, écrit une entrée de financement dans un grand livre immuable et idempotent, et fait passer le cadeau en attente d'envoi. Une tâche planifiée chaque minute envoie les liens dus et retente les échecs. Côté destinataire, une session limitée à un seul cadeau suit la vérification du code, une limite de codes protège le crédit SMS, et le serveur ne livre jamais les étapes à venir. Terminer une étape écrit d'abord le déblocage dans le grand livre, puis fait avancer la progression, sans jamais perdre ni doubler une récompense. L'argent des prestataires vit dans un registre séparé de celui des destinataires. L'espace du créateur et la page du destinataire sont en Next.js, tout comme le tableau de bord d'administration, qui trace chaque action sensible dans un journal d'audit.",
-      en: "Miimo lets you give a gift as an experience to uncover. The creator writes an opening message, composes up to twenty steps (text, photos, reveals, hints, questions, countdowns, places), then splits a sum of money into rewards, either step by step or all at once at the end. They can stay anonymous (\"A secret admirer\"), invite loved ones to write steps themselves (collective Miimo), and send the gift right away or on a scheduled date, such as a birthday at dawn. The recipient installs nothing and creates no account: they receive a link on WhatsApp (or by SMS as a fallback, with a short code), confirm their number with a code, then move forward in order, each step opening the next and unlocking its reward. The site appears in French or English depending on the recipient's browser. Operator fees are borne by the creator, who sees the total to approve when paying: the recipient receives exactly the intended amount.\n\nPartner providers also offer packs, a physical gift or a service, which the creator adds to their journey. The provider accepts the request and guarantees their price, the customer pays everything at once on Miimo, and the provider's money is set aside until handover, confirmed by a code the recipient gives them. The provider then withdraws their money on request, and cancellations are refunded depending on who asks. The product targets Cameroon first.\n\nThe NestJS API follows a hexagonal architecture: one context per domain (gift, journey, rewards, payment, ledger, messaging, media, recipient access, providers and packs, administration), a domain that knows nothing of the framework, and explicit ports for every external service. The flow starts with the creator's Mobile Money payment. The payment partner holds the funds, with Miimo keeping no wallet. On confirmation, the API re-reads the status from the partner instead of trusting the callback, writes a funding entry into an immutable, idempotent ledger, and moves the gift to awaiting dispatch. A job scheduled every minute sends due links and retries failures. On the recipient side, a session limited to a single gift follows code verification, a cap on codes protects the SMS credit, and the server never ships upcoming steps. Completing a step first writes the unlock into the ledger, then advances progress, so a reward is never lost or doubled. Providers' money lives in a ledger separate from recipients'. The creator's space and the recipient's page are built with Next.js, as is the admin dashboard, which records every sensitive action in an audit log.",
-    },
-    role: { fr: "Créateur & Développeur — projet personnel", en: "Creator & Developer — personal project" },
-    tags: ["Side Project", "Gifting", "Mobile Money"],
-    stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Docker"],
-    // stats: [
-    //   { value: "20", label: { fr: "Étapes max par cadeau", en: "Max steps per gift" } },
-    //   { value: "2", label: { fr: "Modes de récompense", en: "Reward modes" } },
-    //   { value: "0", label: { fr: "Compte requis pour le destinataire", en: "Accounts required for the recipient" } },
-    //   { value: "12 h", label: { fr: "Durée de session du destinataire", en: "Recipient session length" } },
-    // ],
-    challenges: [
-      {
-        fr: "Ne jamais perdre ni doubler une récompense : déblocage écrit dans un grand livre idempotent avant l'avancement, et étape terminée une seule fois même en cas de requêtes simultanées.",
-        en: "Never losing or doubling a reward: the unlock is written to an idempotent ledger before progress advances, and a step is completed only once even with simultaneous requests.",
-      },
-      {
-        fr: "Un accès sans compte mais sécurisé : lien, numéro associé et code de vérification, session limitée à un seul cadeau, limites de codes pour protéger le crédit SMS.",
-        en: "Account-free yet secure access: link, associated number and verification code, a session limited to a single gift, and code limits to protect SMS credit.",
-      },
-      {
-        fr: "Garder la surprise côté serveur : les étapes à venir et les montants futurs ne quittent jamais l'API tant qu'ils ne sont pas débloqués.",
-        en: "Keeping the surprise server-side: upcoming steps and future amounts never leave the API until they are unlocked.",
-      },
-      {
-        fr: "Un paiement confirmé sans croire le callback : relecture du statut chez le partenaire, rejouable sans doublon, et envoi programmé repris automatiquement en cas d'échec.",
-        en: "A payment confirmed without trusting the callback: status re-read from the partner, replayable without duplicates, and scheduled dispatch automatically retried on failure.",
-      },
-      {
-        fr: "Faire payer les frais au créateur sans que le destinataire reçoive moins : montant calculé en entiers avec arrondi vers le haut, taux réglables depuis l'administration et recopiés sur chaque paiement.",
-        en: "Having the creator pay the fees without the recipient receiving less: amounts computed in integers rounded up, with rates adjustable from the admin and copied onto each payment.",
-      },
-      {
-        fr: "Tenir l'argent des prestataires à part : registre séparé de celui des destinataires, somme mise de côté au paiement et libérée à la remise confirmée par un code chiffré (cinq essais, puis blocage), annulations remboursées sans jamais toucher à l'argent du destinataire.",
-        en: "Keeping providers' money apart: a ledger separate from recipients', the sum set aside at payment and released at a handover confirmed by an encrypted code (five attempts, then a lock), with cancellations refunded without ever touching the recipient's money.",
-      },
-    ],
-    insight: {
-      fr: "Un cadeau d'argent qui ressemble à un virement n'est plus une surprise : la contrainte qui définit Miimo est de garder l'émotion devant et l'argent en récompense, avec un serveur qui ne révèle jamais l'étape suivante à l'avance.",
-      en: "A cash gift that feels like a transfer is no longer a surprise: the constraint defining Miimo is keeping the emotion up front and the money as a reward, with a server that never reveals the next step in advance.",
-    },
-    platform: { fr: "Mobile (créateur) et web (destinataire)", en: "Mobile (creator) and web (recipient)" },
-    features: [
-      { fr: "Parcours de jusqu'à vingt étapes : texte, photo, vidéo, révélation", en: "Journey of up to twenty steps: text, photo, video, reveal" },
-      { fr: "Récompenses réparties étape par étape ou débloquées à la fin", en: "Rewards split step by step or unlocked at the end" },
-      { fr: "Envoi immédiat ou programmé à une date choisie", en: "Immediate or scheduled sending on a chosen date" },
-      { fr: "Destinataire sans compte : lien, numéro et code SMS", en: "Account-free recipient: link, number and SMS code" },
-      { fr: "Les étapes à venir restent cachées jusqu'à leur déblocage", en: "Upcoming steps stay hidden until unlocked" },
-      { fr: "Notifications au créateur à l'ouverture et à la fin du cadeau", en: "Creator notified when the gift is opened and completed" },
-    ],
-    links: [{ label: { fr: "Site", en: "Website" }, href: "https://miimo.gift" }],
   },
   {
     slug: "tunnda",
