@@ -363,7 +363,7 @@ export const projects: Project[] = [
       fr: "Un cadeau d'argent qui ressemble à un virement n'est plus une surprise : la contrainte qui définit Miimo est de garder l'émotion devant et l'argent en récompense, avec un serveur qui ne révèle jamais l'étape suivante à l'avance.",
       en: "A cash gift that feels like a transfer is no longer a surprise: the constraint defining Miimo is keeping the emotion up front and the money as a reward, with a server that never reveals the next step in advance.",
     },
-    platform: { fr: "Mobile (créateur) et web (destinataire)", en: "Mobile (creator) and web (recipient)" },
+    platform: { fr: "Mobile iOS (créateur) et web (destinataire)", en: "iOS mobile (creator) and web (recipient)" },
     features: [
       { fr: "Parcours de jusqu'à vingt étapes : texte, photo, vidéo, révélation", en: "Journey of up to twenty steps: text, photo, video, reveal" },
       { fr: "Récompenses réparties étape par étape ou débloquées à la fin", en: "Rewards split step by step or unlocked at the end" },
@@ -372,7 +372,13 @@ export const projects: Project[] = [
       { fr: "Les étapes à venir restent cachées jusqu'à leur déblocage", en: "Upcoming steps stay hidden until unlocked" },
       { fr: "Notifications au créateur à l'ouverture et à la fin du cadeau", en: "Creator notified when the gift is opened and completed" },
     ],
-    links: [{ label: { fr: "Site", en: "Website" }, href: "https://miimo.gift" }],
+    links: [
+      { label: { fr: "Site", en: "Website" }, href: "https://miimo.gift" },
+      {
+        label: { fr: "App Store", en: "App Store" },
+        href: "https://apps.apple.com/cm/app/id6843740066",
+      },
+    ],
   },
   {
     slug: "koli",
