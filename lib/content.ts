@@ -263,7 +263,7 @@ export const projects: Project[] = [
     icon: "/projets/bref-inbox.png",
     name: "Bref Inbox",
     category: { fr: "API · Messagerie WhatsApp", en: "API · WhatsApp Messaging" },
-    status: { fr: "En cours", en: "In progress" },
+    status: { fr: "En ligne", en: "Live" },
     period: "2026 – Present",
     tagline: {
       fr: "One API. Every conversation. L'API WhatsApp Business officielle pour les éditeurs de logiciels : connecter les numéros de leurs clients, envoyer, recevoir et suivre chaque message par webhooks signés.",
@@ -501,7 +501,7 @@ export const projects: Project[] = [
     icon: "/projets/tunnda.png",
     name: "Tunnda",
     category: { fr: "Généalogie · Collaboration familiale", en: "Genealogy · Family Collaboration" },
-    status: { fr: "En cours", en: "In progress" },
+    status: { fr: "En ligne", en: "Live" },
     period: "2026 – Present",
     tagline: {
       fr: "L'arbre généalogique privé et collaboratif des familles africaines, du village à la diaspora : polygamie, noms traditionnels et vie privée des vivants compris.",
