@@ -452,7 +452,7 @@ export const projects: Project[] = [
     icon: "/projets/doro.svg",
     name: "Doro",
     category: { fr: "Application personnelle · Discipline", en: "Personal App · Discipline" },
-    status: { fr: "En ligne", en: "Live" },
+    status: { fr: "En cours", en: "In progress" },
     period: "2025 – Present",
     tagline: {
       fr: "Moins de listes, plus de constance : un cycle quotidien engagement → action → bilan, sans points, badges ni séries.",
